@@ -55,6 +55,37 @@
         margin-top: 1rem;
         justify-content: flex-end;
     }
+
+    @media (max-width: 767px) {
+        .ql-container {
+            min-height: 240px;
+        }
+        .ql-editor {
+            min-height: 240px;
+        }
+
+        .img-modal {
+            padding: 1.25rem;
+            max-width: calc(100% - 2rem);
+        }
+
+        .img-modal-actions {
+            flex-wrap: wrap;
+        }
+
+        .img-modal-actions button {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .news-form-grid {
+            grid-template-columns: 1fr !important;
+        }
+        .news-form-grid > div:last-child {
+            position: static !important;
+            top: auto !important;
+        }
+    }
 </style>
 @endpush
 
@@ -73,7 +104,7 @@
 <form action="{{ route('admin.news.store') }}" method="POST" id="news-form">
 @csrf
 
-<div style="display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start;">
+<div style="display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start; " class="news-form-grid">
 
     {{-- ── Left column ── --}}
     <div style="display: flex; flex-direction: column; gap: 1.25rem;">

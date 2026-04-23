@@ -527,6 +527,93 @@
             align-items: center;
             gap: 0.4rem;
         }
+
+        /* ── MOBILE RESPONSIVE ── */
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.5rem;
+        }
+
+        .hamburger-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--n800);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .mobile-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 40;
+        }
+
+        .mobile-backdrop.open {
+            display: block;
+        }
+
+        @media (max-width: 767px) {
+            html { font-size: 14px; }
+
+            .hamburger-btn {
+                display: flex;
+            }
+
+            .admin-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .admin-sidebar.open {
+                transform: translateX(0);
+            }
+
+            .admin-content {
+                margin-left: 0;
+            }
+
+            .admin-topbar {
+                padding: 0 1rem;
+            }
+
+            .admin-body {
+                padding: 1rem;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem 1.25rem;
+            }
+
+            .card-header .btn {
+                width: 100%;
+                justify-content: center;
+                margin-top: 0.75rem;
+            }
+
+            .table-actions {
+                flex-wrap: wrap;
+                gap: 0.25rem;
+            }
+
+            .table-actions .btn {
+                flex: 1;
+                min-width: 70px;
+                padding: 0.3rem 0.5rem;
+                font-size: 0.72rem;
+            }
+        }
     </style>
 
     @stack('styles')
@@ -572,6 +659,9 @@
     {{-- ── Main ── --}}
     <div class="admin-content">
         <div class="admin-topbar">
+            <button type="button" class="hamburger-btn" id="hamburger-toggle" aria-label="Toggle menu">
+                <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
             <span class="page-title">@yield('page_title', 'Dashboard')</span>
         </div>
 
@@ -595,6 +685,33 @@
     </div>
 
 </div>
+
+{{-- Mobile menu backdrop --}}
+<div class="mobile-backdrop" id="mobile-backdrop"></div>
+
+<script>
+    const hamburgerBtn = document.getElementById('hamburger-toggle');
+    const sidebar = document.querySelector('.admin-sidebar');
+    const backdrop = document.getElementById('mobile-backdrop');
+
+    function toggleMobileMenu() {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('open');
+    }
+
+    function closeMobileMenu() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('open');
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMobileMenu);
+    backdrop.addEventListener('click', closeMobileMenu);
+
+    // Close menu when clicking on a nav link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+</script>
 
 @stack('scripts')
 </body>

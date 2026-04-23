@@ -12,6 +12,12 @@
         overflow: hidden;
     }
 
+    @media (max-width: 767px) {
+        .media-grid {
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        }
+    }
+
     .media-item {
         background: #fff;
         display: flex;
@@ -129,6 +135,29 @@
         font-size: 0.875rem;
         background: #fff;
         border-radius: var(--radius);
+    }
+
+    @media (max-width: 767px) {
+        .upload-zone {
+            padding: 1.5rem;
+        }
+
+        .empty-media {
+            padding: 1.5rem;
+        }
+
+        .media-info {
+            padding: 0.5rem;
+        }
+
+        .media-filename {
+            font-size: 0.7rem;
+        }
+
+        .media-actions .btn {
+            font-size: 0.65rem;
+            padding: 0.2rem 0.4rem;
+        }
     }
 </style>
 @endpush

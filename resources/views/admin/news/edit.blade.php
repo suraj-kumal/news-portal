@@ -19,6 +19,12 @@
     .ql-editor { min-height: 320px; line-height: 1.7; }
     .ql-toolbar.ql-snow .ql-formats { margin-right: 10px; }
 
+    @media (max-width: 767px) {
+        body {
+            font-size: 14px;
+        }
+    }
+
     /* Image URL modal */
     .img-modal-backdrop {
         display: none;
@@ -55,6 +61,54 @@
         margin-top: 1rem;
         justify-content: flex-end;
     }
+
+    @media (max-width: 767px) {
+        .ql-container {
+            min-height: 240px;
+        }
+        .ql-editor {
+            min-height: 240px;
+        }
+
+        .img-modal {
+            padding: 1.25rem;
+            max-width: calc(100% - 2rem);
+        }
+
+        .img-modal-actions {
+            flex-wrap: wrap;
+        }
+
+        .img-modal-actions button {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .news-form-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+        }
+        .news-form-grid > div:last-child {
+            position: static !important;
+            top: auto !important;
+            gap: 0.75rem !important;
+        }
+
+        .delete-form-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+        }
+        .delete-form-grid > div:first-child {
+            display: none !important;
+        }
+        .delete-form-grid > div:last-child {
+            gap: 0.75rem !important;
+        }
+
+        .btn {
+            font-size: 0.9rem;
+        }
+    }
 </style>
 @endpush
 
@@ -74,7 +128,7 @@
 @csrf
 @method('PUT')
 
-<div style="display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start;">
+<div style="display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start;" class="news-form-grid">
 
     {{-- ── Left column ── --}}
     <div style="display: flex; flex-direction: column; gap: 1.25rem;">
@@ -176,6 +230,17 @@
             </div>
         </div>
 
+    </div>
+
+</div>
+
+</form>
+
+{{-- Delete form (outside main form to avoid nesting conflict) --}}
+<div style="display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; margin-top: 1rem;" class="delete-form-grid">
+    <div></div>
+    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+
         <div class="card" style="border-color: #f0b8b3;">
             <div class="card-body" style="padding: 1rem 1.25rem;">
                 <p style="font-size: 0.8rem; color: var(--n400); margin-bottom: 0.75rem;">Danger zone</p>
@@ -196,10 +261,7 @@
         </a>
 
     </div>
-
 </div>
-
-</form>
 
 {{-- Image URL modal --}}
 <div class="img-modal-backdrop" id="img-modal-backdrop">

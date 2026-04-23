@@ -1,6 +1,37 @@
 @extends('admin.layouts.app')
 @section('page_title', 'News Articles')
 
+@push('styles')
+<style>
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    @media (max-width: 767px) {
+        .table-wrapper {
+            margin: 0 -1.5rem;
+            border-left: 1px solid var(--n200);
+            border-right: 1px solid var(--n200);
+        }
+        
+        .data-table {
+            min-width: 600px;
+        }
+        
+        .data-table td {
+            padding: 0.75rem;
+            font-size: 0.8rem;
+        }
+        
+        .data-table th {
+            padding: 0.6rem 0.75rem;
+            font-size: 0.65rem;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 
 <div class="card">
@@ -12,7 +43,8 @@
         </a>
     </div>
 
-    <table class="data-table">
+    <div class="table-wrapper">
+        <table class="data-table">
         <thead>
             <tr>
                 <th>Headline</th>
@@ -68,6 +100,7 @@
             @endforelse
         </tbody>
     </table>
+    </div>
 </div>
 
 @endsection

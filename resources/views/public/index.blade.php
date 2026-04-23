@@ -269,7 +269,7 @@
 
         <div class="headline-grid">
             @foreach($headlineNews as $loop_item)
-                @php $isFeatured = $loop->first(); @endphp
+                @php $isFeatured = $loop->first; @endphp
                 <article class="news-card {{ $isFeatured ? 'card-featured' : 'card-secondary' }}">
                     @if($loop_item->cover_image)
                         <div class="card-image-wrap">

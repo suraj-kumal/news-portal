@@ -162,6 +162,21 @@
         }
 
         .btn-login:hover { background: var(--teal-hover); }
+
+        @media (max-width: 767px) {
+            .login-wrap {
+                max-width: 100%;
+            }
+
+            .login-card {
+                padding: 1.5rem;
+            }
+
+            .btn-login {
+                padding: 0.6rem 0.75rem;
+                font-size: 0.85rem;
+            }
+        }
     </style>
 </head>
 <body>
